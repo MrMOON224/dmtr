@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="pageTitle">DMTR - Growth & Property Solutions</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Define custom colors using CSS variables for themeing */
+        :root {
+            --primary: #047857; /* Emerald 700 */
+            --secondary: #fcd34d; /* Amber 300 */
+        }
+        .text-primary { color: var(--primary); }
+        .bg-primary { background-color: var(--primary); }
+        .bg-secondary { background-color: var(--secondary); }
+        
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Default light mode styles (Tailwind classes handle the rest) */
+        }
+        
+        /* Ensure inputs and text look correct in dark mode */
+        html.dark body {
+            /* DEEPER DARK THEME: Changed from gray-900 (#111827) to near-black (#0A0A0A) */
+            background-color: #0A0A0A; 
+            color: #f3f4f6;
+        }
+
+        html.dark input, 
+        html.dark select, 
+        html.dark textarea {
+            /* Input fields use gray-900 for contrast against near-black background */
+            background-color: #111827 !important; 
+            color: #f3f4f6 !important;
+            border-color: #4b5563 !important;
+        }
+
+        /* Card shadow adjustment for dark mode visibility */
+        .card-shadow { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        html.dark .card-shadow { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3); }
+
+        .contact-link {
+            transition: color 0.2s;
+        }
+        .contact-link:hover {
+            color: var(--primary); /* Hover effect for link text */
+        }
+        html.dark .contact-link:hover {
+            color: var(--secondary); /* Dark mode hover effect */
+        }
+    </style>
+    <script>
+        // Enable Tailwind dark mode based on the 'dark' class
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+</head>
+<body class="antialiased transition-colors duration-300">
+
+    <!-- Navigation -->
+    <header class="bg-white dark:bg-gray-950 shadow-md sticky top-0 z-10 transition-colors duration-300">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <h1 class="text-2xl font-extrabold text-primary dark:text-secondary" data-i18n="brandName">
+                DMTR
+            </h1>
+            <div class="flex items-center space-x-4">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="p-2 rounded-full text-gray-700 dark:text-gray-300 bg-gray-200 dark:bg-gray-700 transition duration-300 hover:bg-gray-300 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-primary">
+                    <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 hidden">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 hidden">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.752 9.752 0 0118 15.75c-3.76 0-7.243-1.897-9.288-4.721A1.2 1.2 0 018.7 9.875l-1.5-1.5a1.2 1.2 0 011.697-1.697l1.5 1.5a1.2 1.2 0 011.697 1.697c2.824 2.045 4.721 5.528 4.721 9.288a9.752 9.752 0 01-3.752 7.752z" />
+                    </svg>
+                </button>
+
+                <!-- Language Toggle Button -->
+                <button id="lang-toggle" class="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold py-1 px-3 rounded-full text-sm transition duration-300 hover:bg-gray-300 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-primary">
+                    MY / ENG
+                </button>
+                <!-- CTA Button -->
+                <a href="#contact" class="hidden sm:inline-block bg-primary text-white font-semibold py-2 px-4 rounded-lg transition duration-300 hover:bg-primary-dark">
+                    <span data-i18n="contactCta">Get Started</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="bg-gray-100 dark:bg-gray-950 py-16 md:py-24 transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <p class="text-sm font-semibold text-primary uppercase tracking-wider mb-2" data-i18n="tagline">
+                    Myanmar's Digital Growth Partner
+                </p>
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-white mb-6">
+                    <span data-i18n="heroHeadline1">Scale Your Business.</span> <br class="hidden sm:inline">
+                    <span data-i18n="heroHeadline2" class="text-primary dark:text-secondary">Grow Your Portfolio.</span>
+                </h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8" data-i18n="heroSubtext">
+                    We deliver impactful short-form content to boost your brand visibility on social media and provide expert guidance in real estate investment and management across Myanmar.
+                </p>
+                <a href="#services" class="bg-secondary text-gray-900 font-bold py-3 px-8 rounded-lg shadow-lg hover:shadow-xl transition duration-300 transform hover:scale-105">
+                    <span data-i18n="discoverCta">Discover Our Services</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-16 md:py-24 bg-white dark:bg-gray-950 transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-3xl font-extrabold text-gray-900 dark:text-white text-center mb-12" data-i18n="servicesTitle">
+                    Our Core Services
+                </h3>
+                <div class="grid md:grid-cols-2 gap-10">
+                    <!-- Brand Scaling Card -->
+                    <div class="p-6 md:p-10 rounded-xl card-shadow bg-green-50/50 dark:bg-gray-900 border-t-4 border-primary transition-colors duration-300">
+                        <div class="text-4xl mb-4 text-primary dark:text-secondary">
+                            <!-- Icon for Digital/Brand -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-10 h-10">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                            </svg>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-3 text-gray-900 dark:text-white" data-i18n="service1Title">
+                            Brand Scaling (Short-Form Video)
+                        </h4>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4" data-i18n="service1Text1">
+                            We specialize in high-impact short-form content (TikTok, Reels, Shorts) that converts viewers into customers.
+                        </p>
+                        <p class="text-gray-600 dark:text-gray-400" data-i18n="service1Text2">
+                            Our team captures your unique business brand and creates engaging videos designed for maximum social media reach and virality.
+                        </p>
+                        <a href="#pricing" class="mt-4 inline-block text-primary dark:text-secondary font-semibold hover:underline">
+                            <span data-i18n="viewPackages">View Video Packages $\rightarrow$</span>
+                        </a>
+                    </div>
+
+                    <!-- Real Estate Card -->
+                    <div class="p-6 md:p-10 rounded-xl card-shadow bg-blue-50/50 dark:bg-gray-900 border-t-4 border-primary transition-colors duration-300">
+                        <div class="text-4xl mb-4 text-primary dark:text-secondary">
+                            <!-- Icon for Real Estate -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-10 h-10">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.15-.439 1.59 0L21.75 12m-4.5 9a2.25 2.25 0 002.25-2.25V15.75m0 0a2.25 2.25 0 01-2.25 2.25H4.5a2.25 2.25 0 01-2.25-2.25V15.75m20.25 0v-4.722c0-.554-.224-1.085-.623-1.478L15 6.75m0 0l-1.5 1.5M12.75 21h-1.5M12 15h.008v.008H12V15z" />
+                            </svg>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-3 text-gray-900 dark:text-white" data-i18n="service2Title">
+                            Real Estate Investment & Management
+                        </h4>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4" data-i18n="service2Text1">
+                            We offer professional consulting for buying, selling, and managing commercial and residential properties.
+                        </p>
+                        <p class="text-gray-600 dark:text-gray-400" data-i18n="service2Text2">
+                            Secure your financial future with local market insights and seamless property transactions in key regions.
+                        </p>
+                        <a href="#contact" class="mt-4 inline-block text-primary dark:text-secondary font-semibold hover:underline">
+                            <span data-i18n="contactConsulting">Book a Consultation $\rightarrow$</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section (Brand Scaling Focus) -->
+        <section id="pricing" class="py-16 md:py-24 bg-gray-50 dark:bg-gray-950 transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-3xl font-extrabold text-gray-900 dark:text-white text-center mb-4" data-i18n="pricingTitle">
+                    Brand Scaling Pricing (Short-Form Video)
+                </h3>
+                <p class="text-lg text-gray-600 dark:text-gray-400 text-center mb-12" data-i18n="pricingSubtext">
+                    Choose the package that fits your social media goals and budget. All prices are in Myanmar Kyat (K).
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+
+                    <!-- Package 1: Starter -->
+                    <div class="bg-white dark:bg-gray-800 p-8 rounded-xl card-shadow border-2 border-primary transform hover:scale-[1.02] transition duration-300">
+                        <h4 class="text-2xl font-bold mb-4 text-primary dark:text-secondary" data-i18n="package1Name">
+                            Standard Visibility Package
+                        </h4>
+                        <div class="text-4xl font-extrabold mb-6 text-gray-900 dark:text-white">
+                            <span data-i18n="package1Price">K 200,000</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6" data-i18n="package1Description">
+                            Ideal for launching your brand or promoting a specific product/event.
+                        </p>
+                        <ul class="space-y-3 text-gray-700 dark:text-gray-300 mb-8">
+                            <li class="flex items-center">
+                                <span class="text-primary dark:text-secondary mr-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                </span>
+                                <span data-i18n="package1Feature1">5 professionally produced short videos</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="text-primary dark:text-secondary mr-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                </span>
+                                <span data-i18n="package1Feature2">Targeted platform optimization (TikTok/Reels)</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="text-primary dark:text-secondary mr-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                </span>
+                                <span data-i18n="package1Feature3">Basic performance report</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="block w-full text-center bg-primary text-white font-bold py-3 rounded-lg hover:bg-primary-dark transition duration-300">
+                            <span data-i18n="selectPackage">Select Package</span>
+                        </a>
+                    </div>
+
+                    <!-- Package 2: Advanced -->
+                    <div class="bg-white dark:bg-gray-800 p-8 rounded-xl card-shadow border-2 border-primary transform hover:scale-[1.02] transition duration-300">
+                        <h4 class="text-2xl font-bold mb-4 text-primary dark:text-secondary" data-i18n="package2Name">
+                            Premium Engagement Package
+                        </h4>
+                        <div class="text-4xl font-extrabold mb-6 text-gray-900 dark:text-white">
+                            <span data-i18n="package2Price">K 300,000</span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6" data-i18n="package2Description">
+                            For consistent brand presence and maximum audience growth.
+                        </p>
+                        <ul class="space-y-3 text-gray-700 dark:text-gray-300 mb-8">
+                            <li class="flex items-center">
+                                <span class="text-primary dark:text-secondary mr-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                </span>
+                                <span data-i18n="package2Feature1">8 professionally produced short videos</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="text-primary dark:text-secondary mr-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                </span>
+                                <span data-i18n="package2Feature2">A/B testing for video captions & hashtags</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="text-primary dark:text-secondary mr-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                </span>
+                                <span data-i18n="package2Feature3">Monthly strategy session & full analytics report</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="block w-full text-center bg-primary text-white font-bold py-3 rounded-lg hover:bg-primary-dark transition duration-300">
+                            <span data-i18n="selectPackage">Select Package</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 md:py-24 bg-white dark:bg-gray-950 transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:grid lg:grid-cols-3 lg:gap-12">
+                    <div class="lg:col-span-1 mb-8 lg:mb-0">
+                        <h4 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-4" data-i18n="contactTitle">
+                            Let's Talk Growth
+                        </h4>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6" data-i18n="contactText">
+                            Whether you need to scale your online presence or find your next property investment, we're here to help. Contact us today.
+                        </p>
+                        <ul class="space-y-4 text-gray-700 dark:text-gray-300">
+                            <!-- Phone Number (Linkified) -->
+                            <li class="flex items-start">
+                                <!-- Phone Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-primary dark:text-secondary mt-1 mr-3 flex-shrink-0">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0-1.76 1.19-3.24 2.8-3.7l14.4 3.7c1.61.46 2.8 1.94 2.8 3.7v6.7c0 1.76-1.19 3.24-2.8 3.7l-14.4-3.7c-1.61-.46-2.8-1.94-2.8-3.7V6.75z" />
+                                </svg>
+                                <a href="tel:+959953769567" class="hover:underline contact-link text-gray-700 dark:text-gray-300">
+                                    <strong data-i18n="phoneLabel">Phone:</strong> 09952769567(Myanmar)
+                                </a>
+                            </li>
+                            <!-- Gmail Address (Linkified) -->
+                            <li class="flex items-start">
+                                <!-- Mail Icon (for Gmail) -->
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-primary dark:text-secondary mt-1 mr-3 flex-shrink-0">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75L12 11.25 2.25 6.75M12 18V5.25a2.25 2.25 0 00-2.25-2.25H4.5A2.25 2.25 0 002.25 5.25v13.5A2.25 2.25 0 004.5 21h15.5c1.24 0 2.25-1.01 2.25-2.25V6.75z" />
+                                </svg>
+                                <a href="mailto:starman201523@gmail.com" class="hover:underline contact-link text-gray-700 dark:text-gray-300">
+                                    <strong data-i18n="gmailLabel">Gmail:</strong> <span data-i18n="gmailHandle">starman201523@gmail.com</span>
+                                </a>
+                            </li>
+                            <!-- TikTok (Linkified) -->
+                            <li class="flex items-start">
+                                <!-- TikTok/Video Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-primary dark:text-secondary mt-1 mr-3 flex-shrink-0">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.41a1.2 1.2 0 011.697 0l2.25 2.25a1.2 1.2 0 010 1.697l-2.25 2.25a1.2 1.2 0 01-1.697 0l-2.25-2.25a1.2 1.2 0 010-1.697l2.25-2.25zM12 21a9 9 0 100-18 9 9 0 000 18z" />
+                                </svg>
+                                <a href="https://www.tiktok.com/@solarmyanmar4" target="_blank" rel="noopener noreferrer" class="hover:underline contact-link text-gray-700 dark:text-gray-300">
+                                    <strong data-i18n="tiktokLabel">TikTok:</strong> <span data-i18n="tiktokHandle">@fudoo22</span>
+                                </a>
+                            </li>
+                            <!-- Telegram (Linkified) -->
+                            <li class="flex items-start">
+                                <!-- Telegram/Send Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-primary dark:text-secondary mt-1 mr-3 flex-shrink-0">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.874L5.999 12z" />
+                                </svg>
+                                <a href="https://t.me/fudoo22" class="hover:underline contact-link text-gray-700 dark:text-gray-300">
+                                    <strong data-i18n="telegramLabel">Telegram:</strong> <span data-i18n="telegramHandle">@DMTR_Official</span>
+                                </a>
+                            </li>
+                            <!-- Location (Unchanged) -->
+                            <li class="flex items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-primary dark:text-secondary mt-1 mr-3 flex-shrink-0">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 1.716-1.01 3.205-2.527 3.963C15.717 14.887 13.92 15 12 15s-3.717-.113-4.973-1.037C5.51 13.705 4.5 12.216 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                </svg>
+                                <span><strong data-i18n="locationLabel">Location:</strong> Mandalay, Myanmar</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Form Placeholder -->
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 dark:bg-gray-950 text-white py-8 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p data-i18n="footerCopyright">&copy; 2024 DMTR & Property. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Theme Management ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const htmlElement = document.documentElement;
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                htmlElement.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                htmlElement.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = htmlElement.classList.contains('dark');
+            const newTheme = isDark ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        }
+
+        // Apply saved theme on load, defaulting to light
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener('click', toggleTheme);
+
+        // --- Language Data ---
+        const translations = {
+            en: {
+                pageTitle: "DMTR - Growth & Property Solutions",
+                brandName: "DMTR",
+                contactCta: "Get Started",
+                tagline: "Myanmar's Digital Growth Partner",
+                heroHeadline1: "Scale Your Business.",
+                heroHeadline2: "Grow Your Portfolio.",
+                heroSubtext: "We deliver impactful short-form content to boost your brand visibility on social media and provide expert guidance in real estate investment and management across Myanmar.",
+                discoverCta: "Discover Our Services",
+                servicesTitle: "Our Core Services",
+                service1Title: "Brand Scaling (Short-Form Video)",
+                service1Text1: "We specialize in high-impact short-form content (TikTok, Reels, Shorts) that converts viewers into customers.",
+                service1Text2: "Our team captures your unique business brand and creates engaging videos designed for maximum social media reach and virality.",
+                viewPackages: "View Video Packages →",
+                service2Title: "Real Estate Investment & Management",
+                service2Text1: "We offer professional consulting for buying, selling, and managing commercial and residential properties.",
+                service2Text2: "Secure your financial future with local market insights and seamless property transactions in key regions.",
+                contactConsulting: "Book a Consultation →",
+                pricingTitle: "Brand Scaling Pricing (Short-Form Video)",
+                pricingSubtext: "Choose the package that fits your social media goals and budget. All prices are in Myanmar Kyat (K).",
+                package1Name: "Standard Visibility Package",
+                package1Price: "K 200,000",
+                package1Description: "Ideal for launching your brand or promoting a specific product/event.",
+                package1Feature1: "5 professionally produced short videos",
+                package1Feature2: "Targeted platform optimization (TikTok/Reels)",
+                package1Feature3: "Basic performance report",
+                package2Name: "Premium Engagement Package",
+                package2Price: "K 300,000",
+                package2Description: "For consistent brand presence and maximum audience growth.",
+                package2Feature1: "8 professionally produced short videos",
+                package2Feature2: "A/B testing for video captions & hashtags",
+                package2Feature3: "Monthly strategy session & full analytics report",
+                selectPackage: "Select Package",
+                contactTitle: "Let's Talk Growth",
+                contactText: "Whether you need to scale your online presence or find your next property investment, we're here to help. Contact us today.",
+                phoneLabel: "Phone:",
+                gmailLabel: "Gmail:",
+                gmailHandle: "starman201523@gmail.com",
+                tiktokLabel: "TikTok:",
+                tiktokHandle: "@solarmyanmar4",
+                telegramLabel: "Telegram:",
+                telegramHandle: "@fudoo22",
+                locationLabel: "Location:",
+                formName: "Name",
+                formEmail: "Email",
+                formService: "Interested Service",
+                formSelect: "-- Select One --",
+                formBrandOption: "Brand Scaling (Short Videos)",
+                formRealEstateOption: "Real Estate Consulting",
+                formBothOption: "Both Services",
+                formMessage: "Message",
+                formSubmit: "Submit",
+                successMessage: "Thank you for your interest! We have received your inquiry and will respond soon.",
+                footerCopyright: "© 2024 DMTR & Property. All rights reserved."
+            },
+            my: { // Burmese translations (refined for natural, humanized flow)
+                pageTitle: "DMTR - လုပ်ငန်းတိုးတက်မှုနှင့် အိမ်ခြံမြေ ဝန်ဆောင်မှု",
+                brandName: "DMTR",
+                contactCta: "စတင်လုပ်ဆောင်ပါ",
+                tagline: "မြန်မာနိုင်ငံအတွက် ဒစ်ဂျစ်တယ် တိုးတက်မှု မိတ်ဖက်",
+                heroHeadline1: "လုပ်ငန်းကို ကြီးထွားအောင် လုပ်ပါ။",
+                heroHeadline2: "ရင်းနှီးမြှုပ်နှံမှုကို တိုးပွားစေပါ။",
+                heroSubtext: "ထိရောက်မှုရှိတဲ့ ဗီဒီယိုအတိုတွေနဲ့ Social Media ပေါ်မှာ သင့် Brand ကို မြှင့်တင်ပေးပါတယ်။ မြန်မာတစ်နိုင်ငံလုံးက အိမ်ခြံမြေ ရင်းနှီးမြှုပ်နှံမှုနဲ့ စီမံခန့်ခွဲမှုအတွက် ကျွမ်းကျင်အကြံဉာဏ်တွေ ပေးနေပါတယ်။",
+                discoverCta: "ကျွန်ုပ်တို့ရဲ့ ဝန်ဆောင်မှုများကို ကြည့်ရှုရန်",
+                servicesTitle: "ကျွန်ုပ်တို့၏ အဓိက ဝန်ဆောင်မှုများ",
+                service1Title: "Brand Scaling (Short-Form Video)",
+                service1Text1: "ကြည့်ရှုသူတွေကို ဝယ်ယူသူတွေဖြစ်လာစေမယ့် ထိရောက်မှုရှိတဲ့ Short-form Video တွေ (TikTok, Reels, Shorts) ကို အဓိကထား လုပ်ဆောင်ပါတယ်။",
+                service1Text2: "သင့်လုပ်ငန်းရဲ့ ထူးခြားတဲ့ Brand ကို ရိုက်ယူပြီး Social Media ပေါ်မှာ အရောက်ဆုံးနဲ့ လူသိအများဆုံးဖြစ်အောင် ဆွဲဆောင်မှုရှိတဲ့ ဗီဒီယိုတွေကို ဖန်တီးပေးပါတယ်။",
+                viewPackages: "ဗီဒီယို Package များကို ကြည့်ရှုရန် $\rightarrow$",
+                service2Title: "အိမ်ခြံမြေ ရင်းနှီးမြှုပ်နှံမှုနှင့် စီမံခန့်ခွဲမှု",
+                service2Text1: "စီးပွားရေး၊ လူနေအိမ်ခြံမြေတွေ ဝယ်/ရောင်း/စီမံခန့်ခွဲဖို့အတွက် ပရော်ဖက်ရှင်နယ် အကြံပေး ဝန်ဆောင်မှုတွေ ပေးပါတယ်။",
+                service2Text2: "ဒေသတွင်း ဈေးကွက်အချက်အလက်တွေနဲ့ အဓိကမြို့တွေမှာ ပိုင်ဆိုင်မှုတွေကို ချောမွေ့စွာ ဝယ်/ရောင်းလုပ်ပြီး သင့်ရဲ့ ငွေကြေးအနာဂတ်ကို လုံခြုံအောင် လုပ်ပါ။",
+                contactConsulting: "အကြံဉာဏ်ရယူရန် ချိန်းဆိုပါ $\rightarrow$",
+                pricingTitle: "Brand Scaling ဈေးနှုန်း (ဗီဒီယိုအတိုများ)",
+                pricingSubtext: "သင့်ရဲ့ Social Media ရည်မှန်းချက်နဲ့ ဘတ်ဂျက်နဲ့ ကိုက်ညီတဲ့ Package ကို ရွေးချယ်ပါ။ ဈေးနှုန်းအားလုံးကို မြန်မာကျပ်ငွေ (K) နဲ့ပဲ သတ်မှတ်ထားပါတယ်။",
+                package1Name: "အခြေခံ လူသိများမှု Package",
+                package1Price: "K ၂၀၀,၀၀၀",
+                package1Description: "သင့် Brand ကို စတင်မိတ်ဆက်ဖို့ ဒါမှမဟုတ် သီးခြား Product/Event တစ်ခုကို ကြော်ငြာဖို့အတွက် အသင့်တော်ဆုံးပါ။",
+                package1Feature1: "ကျွမ်းကျင်စွာ ထုတ်လုပ်ထားသော ဗီဒီယိုအတို ၅ ခု",
+                package1Feature2: "ပစ်မှတ်ထားတဲ့ Platform များအတွက် စနစ်တကျ ပြင်ဆင်ပေးခြင်း (TikTok/Reels)",
+                package1Feature3: "အခြေခံ လုပ်ငန်းစွမ်းဆောင်ရည် အစီရင်ခံစာ",
+                package2Name: "Premium ဆွဲဆောင်မှု Package",
+                package2Price: "K ၃၀၀,၀၀၀",
+                package2Description: "Brand ကို ပုံမှန် မြင်သာစေပြီး ပရိသတ်အများဆုံး တိုးပွားလိုသူများအတွက်။",
+                package2Feature1: "ကျွမ်းကျင်စွာ ထုတ်လုပ်ထားသော ဗီဒီယိုအတို ၈ ခု",
+                package2Feature2: "စာတန်းနှင့် Hashtag များအတွက် A/B စမ်းသပ်ခြင်း",
+                package2Feature3: "လစဉ် Strategy ဆွေးနွေးမှုနှင့် အပြည့်အစုံသော Analytics Report",
+                selectPackage: "Package ရွေးချယ်ပါ",
+                contactTitle: "တိုးတက်မှုအတွက် ဆွေးနွေးကြမယ်",
+                contactText: "သင့် Brand ကို အွန်လိုင်းမှာ ချဲ့ထွင်ဖို့ပဲဖြစ်ဖြစ်၊ နောက်ထပ် အိမ်ခြံမြေ ရင်းနှီးမြှုပ်နှံမှု ရှာဖို့ပဲဖြစ်ဖြစ်၊ ကျွန်တော်တို့ အကူအညီပေးဖို့ အသင့်ရှိပါတယ်။ ဒီနေ့ပဲ ဆက်သွယ်လိုက်ပါ။",
+                phoneLabel: "ဖုန်း:",
+                gmailLabel: "Gmail:",
+                gmailHandle: "dmtr.mm@gmail.com",
+                tiktokLabel: "TikTok:",
+                tiktokHandle: "@DMTRMM",
+                telegramLabel: "Telegram:",
+                telegramHandle: "@DMTR_Official",
+                locationLabel: "တည်နေရာ:",
+                formName: "အမည်",
+                formEmail: "အီးမေးလ်",
+                formService: "စိတ်ဝင်စားသော ဝန်ဆောင်မှု",
+                formSelect: "-- တစ်ခု ရွေးပါ --",
+                formBrandOption: "Brand Scaling (ဗီဒီယိုအတိုများ)",
+                formRealEstateOption: "အိမ်ခြံမြေ အကြံပေးခြင်း",
+                formBothOption: "ဝန်ဆောင်မှု နှစ်ခုလုံး",
+                formMessage: "မက်ဆေ့ချ်",
+                formSubmit: "ပေးပို့ပါ",
+                successMessage: "စိတ်ဝင်စားလို့ ဆက်သွယ်ပေးတာ ကျေးဇူးတင်ပါတယ်။ သင့်ရဲ့ မေးမြန်းမှုကို လက်ခံရရှိပါပြီ၊ မကြာခင် ပြန်လည် ဆက်သွယ်ပေးပါမယ်။",
+                footerCopyright: "© 2024 DMTR & Property. မူပိုင်ခွင့်များအားလုံးကို ထိန်းသိမ်းထားပါသည်။"
+            }
+        };
+
+        let currentLang = 'en';
+        const langToggle = document.getElementById('lang-toggle');
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    // Update text content
+                    element.textContent = translations[lang][key];
+
+                    // Special case for page title
+                    if (key === 'pageTitle') {
+                        document.title = translations[lang][key];
+                    }
+
+                    // Special case for updating link text content (if needed, though here we rely on the parent element's text)
+                    if (key === 'phoneLabel' || key === 'gmailLabel' || key === 'tiktokLabel' || key === 'telegramLabel') {
+                        // For links, the strong tag's content is updated, keeping the <a> structure intact
+                    }
+                }
+            });
+
+            // Update the toggle button text
+            langToggle.textContent = lang === 'en' ? 'MY / ENG' : 'အင်္ဂလိပ် / မြန်မာ';
+            // Update HTML lang attribute for accessibility
+            document.documentElement.lang = lang;
+        }
+
+        function toggleLanguage() {
+            const newLang = currentLang === 'en' ? 'my' : 'en';
+            switchLanguage(newLang);
+        }
+
+        // --- Contact Form Message Display ---
+        function showContactMessage() {
+            const messageBox = document.getElementById('contact-message');
+            messageBox.textContent = translations[currentLang].successMessage;
+            messageBox.classList.remove('hidden');
+            
+            // Apply correct styling based on current theme
+            const isDark = htmlElement.classList.contains('dark');
+            if (isDark) {
+                messageBox.classList.add('bg-green-900', 'text-green-300');
+                messageBox.classList.remove('bg-green-100', 'text-green-800');
+            } else {
+                messageBox.classList.add('bg-green-100', 'text-green-800');
+                messageBox.classList.remove('bg-green-900', 'text-green-300');
+            }
+
+            // Clear form (for demonstration purposes)
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('service').value = '';
+            document.getElementById('message').value = '';
+
+            // Hide after 5 seconds
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+                messageBox.classList.remove('bg-green-100', 'text-green-800', 'bg-green-900', 'text-green-300');
+            }, 5000);
+        }
+
+        // --- Initialization ---
+        window.onload = function() {
+            // Language Init
+            switchLanguage(currentLang);
+
+            // Add listener to the language toggle button
+            langToggle.addEventListener('click', toggleLanguage);
+        };
+    </script>
+</body>
+</html>
